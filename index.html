@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-ancestors 'none';" />
+  <title>Noted</title>
+  <meta name="theme-color" content="#f1f5f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+  <style>
+    :root {
+      --background: 241 245 249;
+      /* slate-100 */
+      --foreground: 15 23 42;
+      /* slate-900 */
+      --card: 255 255 255;
+      /* white */
+      --card-foreground: 15 23 42;
+      /* slate-900 */
+      --muted: 226 232 240;
+      /* slate-200 */
+      --muted-foreground: 100 116 139;
+      /* slate-500 */
+      --border: 226 232 240;
+      /* slate-200 */
+      --primary: 37 99 235;
+      /* blue-600 */
+      --primary-foreground: 248 250 252;
+      /* slate-50 */
+      --secondary: 241 245 249;
+      /* slate-100 */
+      --secondary-foreground: 15 23 42;
+      /* slate-900 */
+    }
+
+    .dark {
+      --background: 15 23 42;
+      /* slate-900 */
+      --foreground: 226 232 240;
+      /* slate-200 */
+      --card: 30 41 59;
+      /* slate-800 */
+      --card-foreground: 226 232 240;
+      /* slate-200 */
+      --muted: 30 41 59;
+      /* slate-800 */
+      --muted-foreground: 148 163 184;
+      /* slate-400 */
+      --border: 51 65 85;
+      /* slate-700 */
+      --primary: 37 99 235;
+      /* blue-600 */
+      --primary-foreground: 248 250 252;
+      /* slate-50 */
+      --secondary: 30 41 59;
+      /* slate-800 */
+      --secondary-foreground: 248 250 252;
+      /* slate-50 */
+    }
+
+    .calm {
+      --background: 240 253 244;
+      /* #f0fdf4 */
+      --foreground: 20 83 45;
+      /* #14532d */
+      --card: 248 254 247;
+      /* #f8fef7 */
+      --card-foreground: 20 83 45;
+      /* #14532d */
+      --muted: 220 252 231;
+      /* #dcfce7 */
+      --muted-foreground: 22 101 52;
+      /* #166534 */
+      --border: 187 247 208;
+      /* #bbf7d0 */
+      --primary: 21 128 61;
+      /* #15803d */
+      --primary-foreground: 255 255 255;
+      --secondary: 220 252 231;
+      /* #dcfce7 */
+      --secondary-foreground: 20 83 45;
+      /* #14532d */
+    }
+
+    html.calm body {
+      background-image: linear-gradient(to bottom right, #f0fdf4, #dcfce7);
+    }
+  </style>
+  <link rel="stylesheet" href="./fonts/fonts.css">
+  <link rel="manifest" href="./assets/manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192x192.png">
+  <link rel="icon" type="image/png" href="./icon-192x192.png">
+  <script defer src="./assets/bundle.js"></script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script src="./sw-register.js"></script>
+</body>
+
+</html>
