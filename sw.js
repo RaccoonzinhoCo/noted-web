@@ -1,10 +1,11 @@
-const CACHE_NAME = 'noted-cache-v1';
+// Change this name on each release so old caches are deleted when the new worker activates.
+const CACHE_NAME = 'noted-cache-2.1.9';
 
 // Assets to precache immediately
 const PRECACHE_ASSETS = [
   './',
   './index.html',
-  './manifest.json',
+  './assets/manifest.json',
   './icon-192x192.png',
   './icon-512x512.png'
 ];
@@ -41,8 +42,11 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
-  // Network-First for HTML/Manifest to check for updates, falling back to cache
-  if (url.origin === self.location.origin && (url.pathname === '/' || url.pathname.endsWith('.html') || url.pathname.includes('manifest'))) {
+  // Network-First for pages, the app code and the manifest, so updates arrive as soon as
+  // the user is online (bundle.js keeps the same name between releases); cache = offline fallback.
+  const isAppCode = url.pathname.endsWith('/') || url.pathname.endsWith('.html') || url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css') || url.pathname.includes('manifest');
+  if (url.origin === self.location.origin && (event.request.mode === 'navigate' || isAppCode)) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
