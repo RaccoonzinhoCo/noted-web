@@ -1,5 +1,5 @@
 // Change this name on each release so old caches are deleted when the new worker activates.
-const CACHE_NAME = 'noted-cache-2.1.9';
+const CACHE_NAME = 'noted-cache-2.2.0';
 
 // Assets to precache immediately
 const PRECACHE_ASSETS = [
